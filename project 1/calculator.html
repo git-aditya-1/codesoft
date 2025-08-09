@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+    <style>
+        body{
+            background: #dfe6e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: sans-serif;
+        }
+        .calc{
+            background: #3498db;
+            padding: 15px;
+            border-radius: 12px;
+        }
+        .screen{
+            background: #ecf0f1;
+            height: 50px;
+            text-align: right;
+            font-size: 25px;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        .keys{
+            display: grid;
+            grid-template-columns: repeat(4, 60px);
+            gap: 8px;
+        }
+        button{
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            background: #ffffff;
+            font-weight: bold;
+        }
+        button:active{
+            transform: scale(0.95);
+        }
+        .op{
+            background: #2980b9;
+            color: #fff;
+        }
+        .eq{
+            background: #e67e22;
+            color: #fff;
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calc">
+    <div id="scr" class="screen">0</div>
+    <div class="keys">
+        <button onclick="num('7')">7</button>
+        <button onclick="num('8')">8</button>
+        <button onclick="num('9')">9</button>
+        <button class="op" onclick="opr('+')">+</button>
+
+        <button onclick="num('4')">4</button>
+        <button onclick="num('5')">5</button>
+        <button onclick="num('6')">6</button>
+        <button class="op" onclick="opr('-')">-</button>
+
+        <button onclick="num('1')">1</button>
+        <button onclick="num('2')">2</button>
+        <button onclick="num('3')">3</button>
+        <button class="op" onclick="opr('*')">x</button>
+
+        <button onclick="num('0')">0</button>
+        <button onclick="clr()">C</button>
+        <button class="eq" onclick="ans()">=</button>
+        <button class="op" onclick="opr('/')">/</button>
+    </div>
+</div>
+
+<script>
+    let out = '';
+    let sc = document.getElementById("scr");
+
+    function num(n){
+        if(out === '0') out = '';
+        out += n;
+        sc.innerText = out;
+    }
+
+    function opr(o){
+        if(out === '') return;
+        if("+-*/".includes(out.slice(-1))) return;
+        out += o;
+        sc.innerText = out;
+    }
+
+    function clr(){
+        out = '';
+        sc.innerText = '0';
+    }
+
+    function ans(){
+        try{
+            out = eval(out).toString();
+            sc.innerText = out;
+        }catch(e){
+            sc.innerText = "Err";
+            out = '';
+        }
+    }
+</script>
+
+</body>
+</html>
